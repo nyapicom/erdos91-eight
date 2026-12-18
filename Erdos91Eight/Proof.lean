@@ -7,9 +7,12 @@ public import Erdos91Eight.SimpleGraph
 /-!
 # Erdős Problem 91 (`n = 8`): non-uniqueness of optimal 8-point configurations
 
-Proves `¬ UniqueMinimizer 8`: `minimalDistinctDistances ℝ² 8 = 4`, and the 8-point
-triangular-lattice patch and the regular octagon are two non-similar 8-point sets attaining 4
-distinct distances.
+Establishes the proof-development results used by `Solution.lean` to prove
+`Erdos91Eight.erdos_91_eight` (`¬ UniqueMinimizer 8`): `triGrid8Set_card_and_dists`,
+`oct8Set_card_and_dists`, `not_dilationEquivSimilar_triGrid8_oct8`,
+`four_le_distinctDistances_of_card_eight`, and `minimalDistinctDistances_eight_eq_four`
+(`minimalDistinctDistances ℝ² 8 = 4`). `Solution.lean` assembles `IsOptimal triGrid8Set 8`
+and `IsOptimal oct8Set 8` from these results to conclude `¬ UniqueMinimizer 8`.
 -/
 
 @[expose] public section

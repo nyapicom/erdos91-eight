@@ -8,9 +8,14 @@ public import Mathlib.Topology.MetricSpace.DilationEquiv
 /-!
 # Erdős Problem 91 (`n = 8`): non-uniqueness of optimal 8-point configurations
 
-For $n = 8$, the minimum number of distinct pairwise distances determined by $8$ points in
-$\mathbb{R}^2$ is $4$, and there exist at least two non-similar $8$-point sets achieving this
-minimum (an $8$-point patch of the triangular lattice and the regular octagon).
+The selected theorem `Erdos91Eight.erdos_91_eight` (`¬ UniqueMinimizer 8`) asserts that optimal
+$8$-point sets in $\mathbb{R}^2$ (those minimizing the number of distinct pairwise distances) are
+not unique up to similarity: there exist at least two non-similar optimal $8$-point sets.
+The theorem's formal conclusion specifies neither that the minimum number of distinct distances
+is $4$ (`minimalDistinctDistances ℝ² 8 = 4`) nor which configurations achieve it; those facts
+(including the optimality of an $8$-point patch of the triangular lattice and the regular
+octagon) are established in the accompanying proof development (`Erdos91Eight/Proof.lean`) and
+used in `Solution.lean` to deduce `¬ UniqueMinimizer 8`.
 
 The statement is `Erdos91.erdos_91.variants.eight` of google-deepmind/formal-conjectures, with
 that repository's `distanceSet`, `distinctDistances`, `minimalDistinctDistances`, `IsOptimal`,
